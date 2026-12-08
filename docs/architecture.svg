@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="880" fill="#ffffff"/>
+
+  <text x="40" y="44" font-size="26" font-weight="700" fill="#0f172a">How the agents and the metaplanner fit together on Kubernetes</text>
+
+  <!-- cluster boundary -->
+  <rect x="20" y="70" width="1360" height="700" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="2" stroke-dasharray="10 7"/>
+  <text x="44" y="102" font-size="17" font-weight="700" fill="#475569">Kubernetes cluster</text>
+
+  <!-- ConfigMap -->
+  <rect x="40" y="290" width="230" height="230" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="155" y="322" font-size="18" font-weight="700" fill="#78350f" text-anchor="middle">ConfigMap</text>
+  <text x="155" y="344" font-size="15" fill="#78350f" text-anchor="middle">agent-properties</text>
+  <line x1="60" y1="360" x2="250" y2="360" stroke="#d97706" stroke-opacity="0.5"/>
+  <text x="60" y="388" font-size="14" fill="#78350f">maze_config.yaml holds:</text>
+  <text x="60" y="414" font-size="14" fill="#78350f">• the maze map</text>
+  <text x="60" y="438" font-size="14" fill="#78350f">• the list of agents</text>
+  <text x="60" y="462" font-size="14" fill="#78350f">   name, start, finish,</text>
+  <text x="60" y="484" font-size="14" fill="#78350f">   path symbol</text>
+
+  <!-- agent pods -->
+  <g>
+    <rect x="350" y="130" width="270" height="150" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="485" y="160" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle">Pod: agent1</text>
+    <text x="485" y="185" font-size="14" fill="#1e3a8a" text-anchor="middle">image mkiadi2002/astar</text>
+    <text x="485" y="208" font-size="14" fill="#1e3a8a" text-anchor="middle">env agent_name=agent1</text>
+    <text x="485" y="238" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">A* search</text>
+    <text x="485" y="258" font-size="13" fill="#1e3a8a" text-anchor="middle">own start to own goal</text>
+
+    <rect x="350" y="320" width="270" height="150" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="485" y="350" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle">Pod: agent2</text>
+    <text x="485" y="375" font-size="14" fill="#1e3a8a" text-anchor="middle">image mkiadi2002/astar</text>
+    <text x="485" y="398" font-size="14" fill="#1e3a8a" text-anchor="middle">env agent_name=agent2</text>
+    <text x="485" y="428" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">A* search</text>
+    <text x="485" y="448" font-size="13" fill="#1e3a8a" text-anchor="middle">own start to own goal</text>
+
+    <rect x="350" y="510" width="270" height="150" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="485" y="540" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle">Pod: agent3</text>
+    <text x="485" y="565" font-size="14" fill="#1e3a8a" text-anchor="middle">image mkiadi2002/astar</text>
+    <text x="485" y="588" font-size="14" fill="#1e3a8a" text-anchor="middle">env agent_name=agent3</text>
+    <text x="485" y="618" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">A* search</text>
+    <text x="485" y="638" font-size="13" fill="#1e3a8a" text-anchor="middle">own start to own goal</text>
+  </g>
+
+  <!-- ConfigMap to pods -->
+  <path d="M270,360 C310,360 310,205 346,205" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M270,405 L346,395" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M270,450 C310,450 310,585 346,585" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="140" y="560" font-size="14" fill="#334155" text-anchor="middle">1  mounted into every</text>
+  <text x="140" y="580" font-size="14" fill="#334155" text-anchor="middle">agent pod at /etc/config</text>
+
+  <!-- shared volume -->
+  <rect x="720" y="130" width="250" height="530" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="845" y="162" font-size="18" font-weight="700" fill="#14532d" text-anchor="middle">Shared volume</text>
+  <text x="845" y="185" font-size="14" fill="#14532d" text-anchor="middle">PersistentVolume shared-pv-volume</text>
+  <text x="845" y="206" font-size="14" fill="#14532d" text-anchor="middle">ReadWriteMany, mounted at /usr/share</text>
+  <line x1="740" y1="222" x2="950" y2="222" stroke="#16a34a" stroke-opacity="0.5"/>
+  <rect x="745" y="245" width="200" height="40" rx="6" fill="#ffffff" stroke="#16a34a"/>
+  <text x="845" y="270" font-size="14" fill="#14532d" text-anchor="middle">agent1_path.txt</text>
+  <rect x="745" y="335" width="200" height="40" rx="6" fill="#ffffff" stroke="#16a34a"/>
+  <text x="845" y="360" font-size="14" fill="#14532d" text-anchor="middle">agent2_path.txt</text>
+  <rect x="745" y="425" width="200" height="40" rx="6" fill="#ffffff" stroke="#16a34a"/>
+  <text x="845" y="450" font-size="14" fill="#14532d" text-anchor="middle">agent3_path.txt</text>
+  <rect x="745" y="565" width="200" height="56" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="845" y="590" font-size="14" font-weight="700" fill="#14532d" text-anchor="middle">meta_planner_file.txt</text>
+  <text x="845" y="609" font-size="12" fill="#14532d" text-anchor="middle">paths with waits added</text>
+
+  <!-- pods to volume -->
+  <path d="M620,205 C670,205 680,265 716,265" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M620,395 C670,395 680,355 716,355" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M620,585 C670,585 680,445 716,445" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="668" y="100" font-size="14" fill="#334155" text-anchor="middle">2  each agent writes</text>
+  <text x="668" y="119" font-size="14" fill="#334155" text-anchor="middle">its path</text>
+
+  <!-- metaplanner pod -->
+  <rect x="1060" y="270" width="290" height="300" rx="12" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text x="1205" y="302" font-size="18" font-weight="700" fill="#831843" text-anchor="middle">Pod: metaplanner</text>
+  <text x="1205" y="326" font-size="14" fill="#831843" text-anchor="middle">image mkiadi2002/metaplanner</text>
+  <line x1="1080" y1="342" x2="1330" y2="342" stroke="#db2777" stroke-opacity="0.5"/>
+  <text x="1080" y="372" font-size="14" fill="#831843">Compares the three paths step by step.</text>
+  <text x="1080" y="398" font-size="14" fill="#831843">If two agents would stand on the</text>
+  <text x="1080" y="418" font-size="14" fill="#831843">same cell at the same step, it makes</text>
+  <text x="1080" y="438" font-size="14" fill="#831843">one of them wait one step ("w") and</text>
+  <text x="1080" y="458" font-size="14" fill="#831843">shifts the rest of that path.</text>
+  <text x="1080" y="498" font-size="14" fill="#831843">It does not plan routes. It only</text>
+  <text x="1080" y="518" font-size="14" fill="#831843">reads the finished paths.</text>
+
+  <!-- volume to metaplanner -->
+  <path d="M970,330 L1056,330" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="1013" y="312" font-size="14" fill="#334155" text-anchor="middle">3  reads</text>
+  <text x="1013" y="350" font-size="14" fill="#334155" text-anchor="middle">all paths</text>
+  <path d="M1056,520 L970,590" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="1030" y="640" font-size="14" fill="#334155" text-anchor="middle">4  writes</text>
+  <text x="1030" y="659" font-size="14" fill="#334155" text-anchor="middle">the result</text>
+
+  <!-- footnote -->
+  <text x="40" y="800" font-size="13" fill="#475569">The ConfigMap and the agent pods follow agent1-cm.yaml, agent1.yaml and agent2.yaml. Agent 3 has no manifest in the repo and follows the same pattern.</text>
+  <text x="40" y="820" font-size="13" fill="#475569">The shared volume follows pv.yaml, but the volume lines in the agent pod files are commented out in the repo.</text>
+  <text x="40" y="840" font-size="13" fill="#475569">The repo has no manifest for the metaplanner pod. Its place here follows from the folder both images use, /usr/share, and it was run with Docker, not Kubernetes.</text>
+</svg>
