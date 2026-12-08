@@ -27,6 +27,12 @@ The maze and the agents are defined in one file, `maze_config.yaml`:
 
 Moves can go in eight directions. A straight step costs 1.0 and a diagonal step costs 1.7. The heuristic is the straight-line (Euclidean) distance to the goal. The agents plan independently. They do not avoid each other.
 
+## Architecture
+
+Each agent runs in its own pod and plans its own route. A metaplanner pod then reads all the finished routes from a shared volume and makes agents wait where they would collide. The metaplanner is the June 2020 addition, described further below.
+
+![architecture](docs/architecture.png)
+
 ## Run it
 
 You need Python 3 and PyYAML (`pip install pyyaml`).
