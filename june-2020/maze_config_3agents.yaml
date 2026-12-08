@@ -1,0 +1,25 @@
+map: |
+  ##############################
+  #   a     #              #   #
+  # ####    ########        #  #
+  #    #    #           b  #   #
+  #    ###     #####  ######   #
+  #   c  #   ###   #    d      #
+  #  o   #     #   #  #  #   ###
+  #     #####    #    #  # x   #
+  #              #       #     #
+  ##############################
+agent_config:
+  - name: "agent1"
+    start: "o"
+    finish: "x"
+    path_indicator: "*"
+  - name: "agent2"
+    start: "a"
+    finish: "b"
+    path_indicator: "."
+  - name: "agent3"
+    start: "c"
+    finish: "d"
+    path_indicator: "+"
+output_dir: "/usr/output"
