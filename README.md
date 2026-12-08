@@ -94,4 +94,4 @@ The search and constraint modules follow the structure of the `simpleai` Python 
 
 ## History
 
-Written in March 2020. This copy was recovered from the old `mkiadi2002/astar` repository. The 41 MB `kubectl` binary that was in the original was left out.
+Written in March 2020.
